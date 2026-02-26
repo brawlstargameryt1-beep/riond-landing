@@ -1,0 +1,233 @@
+/* ---- Fuente futurista ---- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+/* Fondo ciudad */
+.city-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('ciudad-cyberpunk.jpg') no-repeat center center;
+  background-size: cover;
+  z-index: -1;
+  animation: glowCity 10s infinite alternate;
+}
+
+@keyframes glowCity {
+  0% { filter: brightness(1) hue-rotate(0deg); }
+  50% { filter: brightness(1.2) hue-rotate(20deg); }
+  100% { filter: brightness(1) hue-rotate(0deg); }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  border-bottom: 2px solid #0ff;
+  z-index: 100;
+  box-shadow: 0 0 20px #0ff;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  padding: 1rem 0;
+}
+
+.navbar ul li a {
+  color: #0ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: #f0f;
+  text-shadow: 0 0 10px #f0f, 0 0 20px #0ff;
+  transform: scale(1.2);
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 6rem 1rem 3rem 1rem;
+  text-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+}
+
+/* ---- Título estilo cyberpunk ---- */
+#title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 6rem; /* tamaño grande */
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #0ff; /* azul neón base */
+  letter-spacing: 0.1em;
+  position: relative;
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #f0f,
+    0 0 80px #f0f; /* reflejos fucsia */
+  animation: neonPulse 1.5s infinite alternate;
+}
+
+/* ---- Glitch sutil ---- */
+#title::after,
+#title::before {
+  content: 'Riond of Legacy';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: #f0f;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+}
+
+#title::before {
+  animation: glitchTop 2s infinite linear alternate-reverse;
+}
+#title::after {
+  animation: glitchBottom 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitchTop {
+  0% { clip: rect(0, 100%, 2px, 0); transform: translate(-2px, -2px); }
+  25% { clip: rect(2px, 100%, 4px, 0); transform: translate(2px, 2px); }
+  50% { clip: rect(4px, 100%, 6px, 0); transform: translate(-2px, 1px); }
+  75% { clip: rect(6px, 100%, 8px, 0); transform: translate(1px, -1px); }
+  100% { clip: rect(8px, 100%, 10px, 0); transform: translate(0); }
+}
+
+@keyframes glitchBottom {
+  0% { clip: rect(10px, 100%, 12px, 0); transform: translate(1px, 1px); }
+  25% { clip: rect(12px, 100%, 14px, 0); transform: translate(-1px, -1px); }
+  50% { clip: rect(14px, 100%, 16px, 0); transform: translate(2px, 1px); }
+  75% { clip: rect(16px, 100%, 18px, 0); transform: translate(-2px, -2px); }
+  100% { clip: rect(18px, 100%, 20px, 0); transform: translate(0); }
+}
+
+/* ---- Subtítulo estilo neon ---- */
+.subtitle {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  text-align: center;
+  color: #f0f;
+  text-shadow: 0 0 10px #f0f, 0 0 20px #f0f;
+  margin-top: 1rem;
+}
+
+/* Secciones */
+.section {
+  text-align: center;
+  padding: 4rem 1rem;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+h2 { font-size: 3rem; margin-bottom: 2rem; }
+
+/* Botones */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 1.5rem 3rem;
+  border: 2px solid #0ff;
+  color: #0ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.5rem;
+  border-radius: 10px;
+  transition: all 0.4s ease;
+}
+
+.btn:hover {
+  background: #0ff;
+  color: #000;
+  transform: scale(1.2) rotate(-2deg);
+}
+
+/* Redes sociales */
+.icons a {
+  font-size: 3rem;
+  margin: 0 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.icons a:hover { transform: scale(1.5); color: #f0f; }
+
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: #000; /* Fondo negro */
+}
+
+.cyber-footer {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0ff; /* Azul neón */
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 10px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #f0f,
+    0 0 80px #f0f;
+  animation: neonPulse 2s infinite alternate;
+}
+
+/* ---- Pulsación de neón ---- */
+@keyframes neonPulse {
+  0% {
+    text-shadow:
+      0 0 5px #0ff,
+      0 0 10px #0ff,
+      0 0 20px #0ff,
+      0 0 40px #f0f,
+      0 0 80px #f0f;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #0ff,
+      0 0 20px #0ff,
+      0 0 40px #0ff,
+      0 0 60px #f0f,
+      0 0 100px #f0f;
+  }
+  100% {
+    text-shadow:
+      0 0 5px #0ff,
+      0 0 10px #0ff,
+      0 0 20px #0ff,
+      0 0 40px #f0f,
+      0 0 80px #f0f;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
